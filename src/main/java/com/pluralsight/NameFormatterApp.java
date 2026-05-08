@@ -7,7 +7,7 @@ public class NameFormatterApp {
 
         System.out.println(NameFormatter.format("Mr.", "Chris", "", "Bunny", "PhD"));
 
-
+        System.out.println(NameFormatter.format("Dr. Mel B Johnson"));
     }
 
 }

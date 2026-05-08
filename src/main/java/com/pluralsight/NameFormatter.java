@@ -1,5 +1,7 @@
 package com.pluralsight;
 
+import java.util.Arrays;
+
 public class NameFormatter {
 
     /*
@@ -45,7 +47,51 @@ public class NameFormatter {
     }
 
     public static String format(String fullName) {
-        return "";
-    }
+        //Splitting by space first
+        String[] nameParts = fullName.split(" ");
+        StringBuilder full = new StringBuilder();
 
+        //Defaulting strings to null first
+        String prefix = "";
+        String firstName = "";
+        String midName = "";
+        String lastName = "";
+        String suffix = "";
+
+        /*
+        Making sure it's a prefix, all prefixes contain a period
+        The plus one increments every name part by one if prefix exists
+        */
+        int plusOne = 0;
+        if(nameParts[0].contains(".")) {
+            prefix = nameParts[0];
+            plusOne = 1;
+        }
+
+        firstName = nameParts[plusOne];
+        midName = nameParts[1 + plusOne];
+        //Replaces the comma next to last name with empty.
+        lastName = nameParts[2 + plusOne].replace(",", "");
+
+        full.append(lastName).append(", ");
+
+        if (!prefix.isEmpty()) {
+            full.append(prefix).append(" ");
+        }
+
+        full.append(firstName).append(" ");
+
+        if (!midName.isEmpty()) {
+            full.append(midName);
+        }
+
+        //Checking if the length of the name parts is greater than 4 meaning that suffix can exist
+        if (nameParts.length > 3 + plusOne){
+            suffix = nameParts[3 + plusOne];
+            if (!suffix.isEmpty()) {
+                full.append(", ").append(suffix);
+            }
+        }
+        return full.toString();
+    }
 }
