@@ -68,30 +68,37 @@ public class NameFormatter {
             plusOne = 1;
         }
 
-        firstName = nameParts[plusOne];
-        midName = nameParts[1 + plusOne];
-        //Replaces the comma next to last name with empty.
-        lastName = nameParts[2 + plusOne].replace(",", "");
+        int remaining = nameParts.length - plusOne;
+
+        if (remaining == 2) {
+            firstName = nameParts[plusOne];
+            //Replaces the comma next to last name with empty.
+            lastName = nameParts[1 + plusOne].replace(",", "");
+        } else if (remaining == 3) {
+            firstName = nameParts[plusOne];
+            midName = nameParts[1 + plusOne];
+            lastName = nameParts[2 + plusOne].replace(",", "");
+        } else if (remaining >= 4) {
+            firstName = nameParts[plusOne];
+            midName = nameParts[1 + plusOne];
+            lastName = nameParts[2 + plusOne].replace(",", "");
+            suffix = nameParts[3 + plusOne];
+        }
+
 
         full.append(lastName).append(", ");
 
         if (!prefix.isEmpty()) {
             full.append(prefix).append(" ");
         }
-
         full.append(firstName).append(" ");
-
         if (!midName.isEmpty()) {
             full.append(midName);
         }
-
-        //Checking if the length of the name parts is greater than 4 meaning that suffix can exist
-        if (nameParts.length > 3 + plusOne){
-            suffix = nameParts[3 + plusOne];
-            if (!suffix.isEmpty()) {
-                full.append(", ").append(suffix);
-            }
+        //Suffix can exist if not empty
+        if (!suffix.isEmpty()) {
+            full.append(", ").append(suffix);
         }
-        return full.toString();
+        return full.toString().trim();
     }
 }
